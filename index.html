@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jajan TETEH</title>
+    <style>
+        /* Mengimpor font agar mirip dengan gambar */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@900&family=Poppins:wght@400;600&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Container Utama */
+        .container {
+            width: 100%;
+            height: 100vh;
+            background-color: #64C9AD; /* Warna hijau toska sesuai gambar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* Halaman Login */
+        #login-page {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .title-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .title-jajan {
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            color: #1A3C34;
+            margin: 0;
+            line-height: 0.8;
+            margin-left: -50px;
+        }
+
+        .title-teteh {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: #1A3C34;
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        /* Input Box */
+        .input-box {
+            background-color: #D4B982;
+            padding: 15px 40px;
+            border-radius: 10px;
+            border: 3px solid #EAD8B1;
+            margin-bottom: 20px;
+            width: 300px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            outline: none;
+            text-align: center;
+            width: 100%;
+            font-size: 16px;
+            color: #5D4037;
+        }
+
+        input::placeholder {
+            color: #8D6E63;
+        }
+
+        /* Tombol Clikk */
+        .btn-clikk {
+            background-color: #6D4C41;
+            color: #EAD8B1;
+            border: none;
+            padding: 12px 60px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-clikk:hover {
+            background-color: #5D4037;
+            transform: scale(1.05);
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #1A3C34;
+            font-size: 14px;
+        }
+
+        /* Halaman Kedua (Hidden by default) */
+        #page-2 {
+            position: absolute;
+            top: 100%; /* Berada di bawah layar */
+            width: 100%;
+            height: 100vh;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: top 0.6s ease-in-out;
+        }
+
+        .welcome-msg {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+        }
+
+        /* Animasi Transisi */
+        .active-page-2 #login-page {
+            transform: translateY(-100%);
+        }
+
+        .active-page-2 #page-2 {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <div id="login-page">
+            <div class="title-wrapper">
+                <h1 class="title-jajan">Jajan</h1>
+                <h1 class="title-teteh">TETEH</h1>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="username" placeholder="isi nama kamu yuk" autocomplete="off">
+            </div>
+
+            <button class="btn-clikk" onclick="masukKeHal2()">CLIKK</button>
+        </div>
+
+        <div class="watermark">Gitaa</div>
+
+        <div id="page-2">
+            <div class="welcome-msg">
+                <h1>Halo, <span id="display-name">Teman</span>! 👋</h1>
+                <p>Selamat datang di halaman kedua.</p>
+                <button class="btn-clikk" onclick="location.reload()" style="font-size: 14px; padding: 10px 20px;">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function masukKeHal2() {
+            const nama = document.getElementById('username').value;
+            const container = document.getElementById('main-container');
+            const displayName = document.getElementById('display-name');
+
+            if (nama.trim() !== "") {
+                // Set nama di halaman kedua
+                displayName.innerText = nama;
+                
+                // Tambahkan class untuk memicu animasi CSS
+                container.classList.add('active-page-2');
+            } else {
+                alert("Isi nama kamu dulu ya!");
+            }
+        }
+
+        // Fitur Enter untuk masuk
+        document.getElementById("username").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                masukKeHal2();
+            }
+        });
+    </script>
+</body>
+</html>
